@@ -1,0 +1,22 @@
+sudo apt update
+sudo apt install -y python3 python3-venv python3-pip \
+  libatlas-base-dev libopenblas-dev \
+  libjpeg-dev zlib1g-dev \
+  libgl1 libglib2.0-0
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+
+
+cd /tmp
+wget https://www.python.org/ftp/python/3.11.3/Python-3.11.3.tgz
+
+
+tar -xzf Python-3.11.3.tgz
+cd Python-3.11.3
+
+./configure --enable-optimizations
+make -j4
+sudo make altinstall
+
+
